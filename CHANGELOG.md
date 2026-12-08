@@ -7,6 +7,12 @@ See the [versioning plan](docs/proposals/beta-versioning.md).
 
 ## Unreleased
 
+## 0.1.0-beta.179 - 2026-12-08
+
+### Fixed
+
+- Preserve correction commit evidence when PR feedback is only partially addressable.
+
 ## 0.1.0-beta.178 - 2026-11-19
 
 ### Fixed

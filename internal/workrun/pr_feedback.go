@@ -402,7 +402,7 @@ func validateFeedbackAssessment(a PRFeedbackAssessment) error {
 	if a.Disposition != "addressed" && a.Disposition != "unaddressable" && a.Disposition != "no_change" {
 		return fmt.Errorf("unknown feedback disposition")
 	}
-	if a.Disposition == "addressed" && len(a.Commits) == 0 || a.Disposition != "addressed" && len(a.Commits) != 0 {
+	if a.Disposition == "addressed" && len(a.Commits) == 0 || a.Disposition == "no_change" && len(a.Commits) != 0 {
 		return fmt.Errorf("feedback disposition must match correction commits")
 	}
 	for _, sha := range a.Commits {
