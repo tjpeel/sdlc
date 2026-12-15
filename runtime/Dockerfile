@@ -75,7 +75,7 @@ RUN mkdir -p /workspace /home/node/.codex /home/node/.claude /home/node/.t3 /run
     && chown node:node /workspace /home/node/.codex /home/node/.claude /home/node/.t3 \
     && passwd -d node
 
-ARG GH_VERSION=2.106.1
+ARG GH_VERSION=2.107.0
 RUN set -eu; \
     case "$(dpkg --print-architecture)" in amd64) arch=amd64 ;; arm64) arch=arm64 ;; *) exit 1 ;; esac; \
     archive="gh_${GH_VERSION}_linux_${arch}.tar.gz"; \
@@ -99,8 +99,8 @@ RUN set -eu; \
         npm install -g "yarn@${YARN_VERSION}"; \
     fi
 
-ARG CODEX_VERSION=0.174.0
-ARG CLAUDE_VERSION=2.1.337
+ARG CODEX_VERSION=0.177.4
+ARG CLAUDE_VERSION=2.1.347
 ARG OPENCODE_VERSION=1.19.6
 RUN set -eu; \
     set --; \
@@ -113,8 +113,8 @@ RUN set -eu; \
 
 ARG LOCAL_SKILLS=0
 ARG LOCAL_AGENTS=0
-ARG SKILLS_REVISION=57a9465f2a9f67759814836e18ea9908465459ae
-ARG AGENTS_REVISION=9ef35c0d0fb7ea1bab887599d3d43f748342766e
+ARG SKILLS_REVISION=0f38aa376e8567dc2c91edb8f1fe6f66ceed5340
+ARG AGENTS_REVISION=4e04d81683f085f01a7581061b790805600fe88d
 COPY local-catalogues/ /tmp/sdlc-local-catalogues/
 
 # Keep pinned catalogue sources for provenance and generated packages outside
