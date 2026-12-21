@@ -75,7 +75,7 @@ RUN mkdir -p /workspace /home/node/.codex /home/node/.claude /home/node/.t3 /run
     && chown node:node /workspace /home/node/.codex /home/node/.claude /home/node/.t3 \
     && passwd -d node
 
-ARG GH_VERSION=2.107.0
+ARG GH_VERSION=2.108.0
 RUN set -eu; \
     case "$(dpkg --print-architecture)" in amd64) arch=amd64 ;; arm64) arch=arm64 ;; *) exit 1 ;; esac; \
     archive="gh_${GH_VERSION}_linux_${arch}.tar.gz"; \
@@ -99,8 +99,8 @@ RUN set -eu; \
         npm install -g "yarn@${YARN_VERSION}"; \
     fi
 
-ARG CODEX_VERSION=0.177.4
-ARG CLAUDE_VERSION=2.1.347
+ARG CODEX_VERSION=0.179.0
+ARG CLAUDE_VERSION=2.1.353
 ARG OPENCODE_VERSION=1.19.6
 RUN set -eu; \
     set --; \
