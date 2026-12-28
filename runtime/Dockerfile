@@ -99,8 +99,8 @@ RUN set -eu; \
         npm install -g "yarn@${YARN_VERSION}"; \
     fi
 
-ARG CODEX_VERSION=0.179.0
-ARG CLAUDE_VERSION=2.1.353
+ARG CODEX_VERSION=0.180.0
+ARG CLAUDE_VERSION=2.1.358
 ARG OPENCODE_VERSION=1.19.6
 RUN set -eu; \
     set --; \
